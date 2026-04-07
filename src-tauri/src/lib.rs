@@ -3,7 +3,7 @@ use std::path::Path;
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use tauri::menu::{Menu, MenuItem};
-use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager, State, Wry};
 
 const DEFAULT_SINGBOX_PATH: &str = "sing-box";
@@ -146,19 +146,20 @@ fn tray_menu(app: &AppHandle<Wry>) -> tauri::Result<Menu<Wry>> {
     Menu::with_items(app, &[&start, &stop, &show, &exit])
 }
 
-fn handle_tray_event(app: &AppHandle<Wry>, event: TrayIconEvent) {
+fn handle_tray_event(tray: &TrayIcon<Wry>, event: TrayIconEvent) {
     if let TrayIconEvent::Click {
         button: MouseButton::Left,
         button_state: MouseButtonState::Up,
         ..
     } = event
     {
+        let app = tray.app_handle();
         if let Some(window) = app.get_webview_window("main") {
             let _ = window.show();
             let _ = window.unminimize();
             let _ = window.set_focus();
         }
-        emit_status_from_handle(app);
+        emit_status_from_handle(&app);
     }
 }
 
