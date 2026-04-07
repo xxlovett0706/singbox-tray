@@ -4,6 +4,7 @@ const { listen } = window.__TAURI__.event;
 const statusTextEl = document.querySelector("#status-text");
 const pidTextEl = document.querySelector("#pid-text");
 const pathInputEl = document.querySelector("#path-input");
+const configInputEl = document.querySelector("#config-input");
 const startButtonEl = document.querySelector("#start-button");
 const stopButtonEl = document.querySelector("#stop-button");
 const refreshButtonEl = document.querySelector("#refresh-button");
@@ -18,6 +19,7 @@ function renderStatus(payload) {
   statusTextEl.textContent = payload.status;
   pidTextEl.textContent = payload.pid ?? "-";
   pathInputEl.value = payload.executable;
+  configInputEl.value = payload.config_path;
   startButtonEl.disabled = payload.running;
   stopButtonEl.disabled = !payload.running;
 }

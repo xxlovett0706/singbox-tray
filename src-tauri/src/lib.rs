@@ -1,4 +1,5 @@
 use serde::Serialize;
+use std::path::Path;
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use tauri::menu::{Menu, MenuItem};
@@ -6,6 +7,7 @@ use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent}
 use tauri::{AppHandle, Emitter, Manager, State, Wry};
 
 const DEFAULT_SINGBOX_PATH: &str = "sing-box";
+const DEFAULT_SINGBOX_CONFIG: &str = "config.json";
 const MENU_START: &str = "start";
 const MENU_STOP: &str = "stop";
 const MENU_SHOW: &str = "show";
@@ -19,6 +21,7 @@ struct StatusPayload {
     running: bool,
     status: String,
     executable: String,
+    config_path: String,
     pid: Option<u32>,
 }
 
@@ -48,8 +51,15 @@ fn start_singbox(app: AppHandle<Wry>, state: State<'_, ManagedProcess>) -> Resul
         }
     }
 
-    let child = Command::new(&executable)
-        .arg("run")
+    let mut command = Command::new(&executable);
+    command.arg("run");
+
+    let config_path = singbox_config_path();
+    if Path::new(&config_path).exists() {
+        command.arg("-c").arg(&config_path);
+    }
+
+    let child = command
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
@@ -81,8 +91,13 @@ fn singbox_path() -> String {
     std::env::var("SINGBOX_PATH").unwrap_or_else(|_| DEFAULT_SINGBOX_PATH.to_string())
 }
 
+fn singbox_config_path() -> String {
+    std::env::var("SINGBOX_CONFIG").unwrap_or_else(|_| DEFAULT_SINGBOX_CONFIG.to_string())
+}
+
 fn status_payload(state: &State<'_, ManagedProcess>) -> StatusPayload {
     let executable = singbox_path();
+    let config_path = singbox_config_path();
     let mut running = false;
     let mut pid = None;
 
@@ -104,6 +119,7 @@ fn status_payload(state: &State<'_, ManagedProcess>) -> StatusPayload {
         running,
         status: if running { "运行中" } else { "已停止" }.to_string(),
         executable,
+        config_path,
         pid,
     }
 }

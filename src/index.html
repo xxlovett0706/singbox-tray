@@ -32,6 +32,12 @@
           <small>默认读取环境变量 <code>SINGBOX_PATH</code>，否则使用 PATH 中的 <code>sing-box</code>。</small>
         </label>
 
+        <label class="path-field">
+          <span class="label">配置文件路径</span>
+          <input id="config-input" value="config.json" disabled />
+          <small>默认读取环境变量 <code>SINGBOX_CONFIG</code>，否则优先尝试当前目录下的 <code>config.json</code>。</small>
+        </label>
+
         <div class="actions">
           <button id="start-button">启动 sing-box</button>
           <button id="stop-button" class="secondary">停止 sing-box</button>
@@ -43,7 +49,7 @@
         <ul class="tips">
           <li>左键单击托盘图标，可重新打开这个面板。</li>
           <li>托盘右键菜单提供启动、停止、显示面板和退出。</li>
-          <li>当前实现启动命令固定为 <code>sing-box run</code>。</li>
+          <li>当前实现启动命令为 <code>sing-box run</code>，若配置文件存在会自动追加 <code>-c 配置文件路径</code>。</li>
         </ul>
       </section>
     </main>
