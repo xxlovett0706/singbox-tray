@@ -105,34 +105,53 @@ npm run tauri build
 - 在 `/mnt/d/WorkSpace/singbox-tray` 里继续开发
 - 最终回到 Windows 主机环境中执行 `npm run tauri build`
 
-## 生成 Windows 可执行程序
+## 通过 GitHub Actions 构建 Windows 应用
 
-由于我当前在 WSL 环境里，且没有可用的 Windows 配对 node 主机，不能直接替你在 Windows 主机侧完成 GUI 打包。
-
-但项目已经放在 Windows 可访问路径：
+我已经为项目添加了 GitHub Actions 工作流：
 
 ```text
-D:\WorkSpace\singbox-tray
+.github/workflows/build-windows.yml
 ```
 
-你只需要在 Windows PowerShell 里执行：
+它会在 GitHub 的 `windows-latest` runner 上执行：
+
+- `npm install`
+- `npm run tauri build`
+- 上传 exe 和 bundle 构建产物
+
+### 触发方式
+
+支持三种触发方式：
+
+- 手动触发 `workflow_dispatch`
+- push 到 `master`
+- pull request
+
+### 推荐使用方式
+
+1. 把项目推到 GitHub 仓库
+2. 打开仓库的 **Actions** 页面
+3. 运行 **Build Windows App**
+4. 构建完成后，在 workflow 的 **Artifacts** 中下载：
+   - `singbox-tray-windows`
+
+### 产物内容
+
+工作流会尝试上传：
+
+```text
+src-tauri/target/release/*.exe
+src-tauri/target/release/bundle/**
+```
+
+### 本地 Windows 构建（可选）
+
+如果你也想自己在 Windows 本机构建：
 
 ```powershell
 cd D:\WorkSpace\singbox-tray
 npm install
 npm run tauri build
-```
-
-正常情况下，生成的 exe 会在类似下面的位置：
-
-```text
-src-tauri\target\release\singbox-tray.exe
-```
-
-如果 Tauri 选择 bundle 产物，也可能出现在：
-
-```text
-src-tauri\target\release\bundle\
 ```
 
 ## 项目位置
