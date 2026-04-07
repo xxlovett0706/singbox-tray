@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sing-box Tray</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <section class="panel">
+        <p class="eyebrow">Windows 托盘控制面板</p>
+        <h1>sing-box Tray</h1>
+        <p class="subtitle">用托盘菜单和简单面板来启动、停止你的 sing-box 实例。</p>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <span class="label">当前状态</span>
+            <strong id="status-text">读取中...</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">进程 PID</span>
+            <strong id="pid-text">-</strong>
+          </div>
+        </div>
+
+        <label class="path-field">
+          <span class="label">sing-box 可执行路径</span>
+          <input id="path-input" value="sing-box" disabled />
+          <small>默认读取环境变量 <code>SINGBOX_PATH</code>，否则使用 PATH 中的 <code>sing-box</code>。</small>
+        </label>
+
+        <div class="actions">
+          <button id="start-button">启动 sing-box</button>
+          <button id="stop-button" class="secondary">停止 sing-box</button>
+          <button id="refresh-button" class="ghost">刷新状态</button>
+        </div>
+
+        <p id="message" class="message" data-type="info">准备就绪</p>
+
+        <ul class="tips">
+          <li>左键单击托盘图标，可重新打开这个面板。</li>
+          <li>托盘右键菜单提供启动、停止、显示面板和退出。</li>
+          <li>当前实现启动命令固定为 <code>sing-box run</code>。</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
